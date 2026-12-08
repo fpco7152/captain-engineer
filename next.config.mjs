@@ -42,7 +42,7 @@ const nextConfig = {
     // On the inventory deployment, every other page sends visitors to the sign-in screen.
     return [
       { source: "/", destination: "/inventory", permanent: false },
-      { source: "/:path((?!inventory|_next/).*)", destination: "/inventory", permanent: false },
+      { source: "/:path((?!inventory|_next/|apple-touch-icon).*)", destination: "/inventory", permanent: false },
     ]
   },
   async headers() {
