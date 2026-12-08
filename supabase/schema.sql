@@ -342,3 +342,12 @@ insert into public.products (name, category, brand, unit, par_level) values
 --                             into the given lot; turning off keeps the count and folds the
 --                             lots into a simple number. Both are logged in change_log.
 
+
+-- ---------------------------------------------------------------------------
+-- Scanner station (migration scanner_station; full SQL in supabase/scanner-station.sql,
+-- firmware in hardware/scanner-station).
+-- devices                   : one row per hardware scanner; only a SHA-256 hash of its code.
+-- add_device / reset_device / remove_device : SQL-editor only.
+-- device_hello / device_scan / device_move  : what the scanner calls with its access code.
+--                             Stock in / out only, as the person picked on the scanner,
+--                             through receive_stock / use_stock / adjust_stock.
