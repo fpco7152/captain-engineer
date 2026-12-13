@@ -351,3 +351,8 @@ insert into public.products (name, category, brand, unit, par_level) values
 -- device_hello / device_scan / device_move  : what the scanner calls with its access code.
 --                             Stock in / out only, as the person picked on the scanner,
 --                             through receive_stock / use_stock / adjust_stock.
+
+-- ---------------------------------------------------------------------------
+-- Keep-alive (migration keepalive_ping): keepalive() returns now(). A daily Vercel cron
+-- (vercel.json -> /api/keepalive, guarded by CRON_SECRET) calls it so the free-plan
+-- project is never paused for inactivity.
